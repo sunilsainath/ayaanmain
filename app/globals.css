@@ -125,3 +125,28 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 /* Momentum horizontal scroll for wide data tables */
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* ===== Scroll-reveal text (plays again on every pass) =====
+   The class is added by components/ScrollReveal.tsx only after hydration, so
+   without JavaScript every word stays visible. */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.scroll-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .scroll-reveal.is-revealed {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

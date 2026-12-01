@@ -3,6 +3,7 @@ import "./globals.css";
 import { BRAND, LOGO_SVG_PATH } from "@/lib/brand";
 import SiteChrome from "@/components/SiteChrome";
 import MetaMaskGuard from "@/components/MetaMaskGuard";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
   title: {
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="font-sans bg-[#fcfcfd]">
         <MetaMaskGuard />
+        <ScrollReveal />
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
