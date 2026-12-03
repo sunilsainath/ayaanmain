@@ -55,7 +55,7 @@ export default function ScrollReveal() {
             continue;
           }
 
-          if (entry.intersectionRatio < 0.12) continue;
+          if (entry.intersectionRatio < 0.05) continue;
           if (el.classList.contains("is-revealed")) continue;
           entering.push(entry);
         }
@@ -68,7 +68,7 @@ export default function ScrollReveal() {
           el.classList.add("is-revealed");
         });
       },
-      { threshold: [0, 0.12], rootMargin: "0px 0px -8% 0px" }
+      { threshold: [0, 0.05], rootMargin: "0px" }
     );
 
     for (const el of targets) {
