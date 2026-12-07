@@ -189,25 +189,48 @@ export default function Home() {
           <div className="lg:col-span-7">
             <div className="text-xs font-bold tracking-widest text-sky-700">DIRECTOR MESSAGE</div>
             <h2 className="mt-3 font-display font-bold text-2xl sm:text-3xl text-navy-900 leading-tight">
-              A message from Dr. Md Anwar
+              A Message from Dr. Md. Anwar
             </h2>
             <p className="mt-4 text-sm sm:text-[15px] leading-relaxed text-slate-600">
-              &ldquo;I started as a Police Constable in 2004 and stood first in the state for Sub-Inspector in 2009.
-              Service in the NSG in 2013, an officer&rsquo;s role in the Indian Navy and competing as an international
-              athlete taught me the same lesson: selection is not luck &mdash; it is a system followed daily.&rdquo;
+              My journey in uniformed service, leadership, and international sports has taught me one important lesson:{" "}
+              <strong className="font-semibold text-navy-900">success is never accidental; it is the result of discipline, consistency, and the right guidance.</strong>
             </p>
             <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-slate-600">
-              &ldquo;At Ayaan, academic classes and ground training are planned together. Senior faculty handle the
-              written syllabus, daily tests and doubt sessions. I personally lead physical training because physical
-              is not practice &mdash; it is preparation. We built Ayaan so that no aspirant fights alone.&rdquo;
+              My professional journey began with my selection as an{" "}
+              <strong className="font-semibold text-navy-900">Indian Navy Officer in 2002</strong>, followed by my selection as a{" "}
+              <strong className="font-semibold text-navy-900">Sub-Inspector in the Central Industrial Security Force (CISF) in 2007</strong>.
+              In 2013, I served as a commando with{" "}
+              <strong className="font-semibold text-navy-900">OCTOPUS and the National Security Guard (NSG)</strong>.
+              My journey as an international sportsperson further strengthened my belief in perseverance, mental resilience, and physical fitness.
+              I was also honoured with a doctorate in the Social Service category by{" "}
+              <strong className="font-semibold text-navy-900">Global Peace University, USA</strong>.
+            </p>
+            <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-slate-600">
+              At <strong className="font-semibold text-navy-900">Ayaan</strong>, we believe that success in competitive examinations requires a balanced approach to both academic preparation and physical fitness.
+              Our written examination programme is led by experienced faculty, supported by structured classes, regular assessments, daily practice tests, and dedicated doubt-clearing sessions.
+            </p>
+            <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-slate-600">
+              I will personally mentor you throughout your{" "}
+              <strong className="font-semibold text-navy-900">written examination preparation journey as well as your physical training</strong>.
+              My objective is not just to help you prepare for an examination, but to guide you in developing the discipline, confidence, determination, and physical endurance required to succeed in uniformed services.
+            </p>
+            <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-slate-600">
+              At Ayaan, you will not be preparing alone. We are committed to supporting you at every stage of your journey, from preparation to selection.
+            </p>
+            <p className="mt-3 text-sm sm:text-[15px] leading-relaxed font-semibold text-navy-900">
+              Your success is our mission. Your discipline is your strength. Let us work together to turn your ambition into achievement.
             </p>
             <div className="mt-5">
-              <div className="text-xs font-bold tracking-widest text-slate-500">GOVERNMENT JOB ACHIEVER &bull; EX-POLICE</div>
+              <div className="text-xs font-bold tracking-widest text-slate-500">KEY ACHIEVEMENTS</div>
               <div className="mt-2 flex flex-wrap gap-2">
-                {["PC — 2004", "SI — 2009 State Topper", "NSG — 2013", "Indian Navy Officer", "International Athlete", "Ex-Police"].map((c) => (
+                {["Indian Navy Officer — 2002", "Sub-Inspector, CISF — 2007", "Commando — OCTOPUS & NSG, 2013", "International Sportsperson", "Doctorate in Social Service — Global Peace University, USA"].map((c) => (
                   <span key={c} className="px-3 py-1.5 rounded-full bg-white border-2 border-slate-300 shadow-sm text-xs font-medium text-slate-700">{c}</span>
                 ))}
               </div>
+            </div>
+            <div className="mt-4">
+              <div className="font-display font-bold text-navy-900">Dr. Md. Anwar</div>
+              <div className="text-xs text-slate-500">Director &amp; Mentor — Ayaan</div>
             </div>
             <div className="mt-6 flex flex-wrap gap-2">
               <Link href="/about" className="btn-primary !py-2.5">About the institute</Link>

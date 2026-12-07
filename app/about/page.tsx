@@ -6,12 +6,11 @@ import { FALLBACK_BRANCHES, detailsFor, type Branch } from "@/lib/branchInfo";
 import { GALLERY } from "@/lib/gallery";
 
 const DIRECTOR_CREDENTIALS = [
-  "PC — 2004",
-  "SI — 2009 State Topper",
-  "NSG — 2013",
-  "Indian Navy Officer",
-  "International Athlete",
-  "Ex-Police",
+  "Indian Navy Officer — 2002",
+  "Sub-Inspector, CISF — 2007",
+  "Commando — OCTOPUS & NSG, 2013",
+  "International Sportsperson",
+  "Doctorate in Social Service — Global Peace University, USA",
 ];
 
 const PILLARS = [
@@ -83,21 +82,39 @@ export default function AboutPage() {
             </div>
             <div className="lg:col-span-7 p-8">
               <div className="badge bg-slate-50 border-slate-200 text-slate-700">DIRECTOR MESSAGE</div>
-              <h2 className="mt-3 font-display font-bold text-xl sm:text-2xl text-navy-900">A message from Dr. Md Anwar</h2>
+              <h2 className="mt-3 font-display font-bold text-xl sm:text-2xl text-navy-900">A Message from Dr. Md. Anwar</h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                “I started as a Police Constable in 2004 and stood first in the state for Sub-Inspector in 2009.
-                Service in the NSG in 2013, an officer&apos;s role in the Indian Navy and competing as an international
-                athlete taught me the same lesson: selection is not luck — it is a system followed daily.”
+                My journey in uniformed service, leadership, and international sports has taught me one important lesson:{" "}
+                <strong className="font-semibold text-navy-900">success is never accidental; it is the result of discipline, consistency, and the right guidance.</strong>
               </p>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                “At Ayaan, academic classes and ground training are planned together. Senior faculty handle the
-                written syllabus, daily tests and doubt sessions. I personally lead physical training because
-                physical is not practice — it is preparation. I know what it feels like to wait for that one
-                government job. We built Ayaan so that no aspirant fights alone.”
+                My professional journey began with my selection as an{" "}
+                <strong className="font-semibold text-navy-900">Indian Navy Officer in 2002</strong>, followed by my selection as a{" "}
+                <strong className="font-semibold text-navy-900">Sub-Inspector in the Central Industrial Security Force (CISF) in 2007</strong>.
+                In 2013, I served as a commando with{" "}
+                <strong className="font-semibold text-navy-900">OCTOPUS and the National Security Guard (NSG)</strong>.
+                My journey as an international sportsperson further strengthened my belief in perseverance, mental resilience, and physical fitness.
+                I was also honoured with a doctorate in the Social Service category by{" "}
+                <strong className="font-semibold text-navy-900">Global Peace University, USA</strong>.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                At <strong className="font-semibold text-navy-900">Ayaan</strong>, we believe that success in competitive examinations requires a balanced approach to both academic preparation and physical fitness.
+                Our written examination programme is led by experienced faculty, supported by structured classes, regular assessments, daily practice tests, and dedicated doubt-clearing sessions.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                I will personally mentor you throughout your{" "}
+                <strong className="font-semibold text-navy-900">written examination preparation journey as well as your physical training</strong>.
+                My objective is not just to help you prepare for an examination, but to guide you in developing the discipline, confidence, determination, and physical endurance required to succeed in uniformed services.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                At Ayaan, you will not be preparing alone. We are committed to supporting you at every stage of your journey, from preparation to selection.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed font-semibold text-navy-900">
+                Your success is our mission. Your discipline is your strength. Let us work together to turn your ambition into achievement.
               </p>
               <div className="mt-5">
-                <div className="text-xs font-bold tracking-widest text-slate-500">GOVERNMENT JOB ACHIEVER • EX-POLICE</div>
-                <div className="mt-2 grid grid-cols-2 gap-2">
+                <div className="text-xs font-bold tracking-widest text-slate-500">KEY ACHIEVEMENTS</div>
+                <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {DIRECTOR_CREDENTIALS.map((c) => (
                     <div key={c} className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700">
                       <span className="w-4 h-4 rounded-full bg-emerald-600 text-white grid place-items-center text-[10px]">✓</span>
@@ -105,6 +122,10 @@ export default function AboutPage() {
                     </div>
                   ))}
                 </div>
+              </div>
+              <div className="mt-4">
+                <div className="font-display font-bold text-navy-900">Dr. Md. Anwar</div>
+                <div className="text-xs text-slate-500">Director &amp; Mentor — Ayaan</div>
               </div>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link href="/academy" className="btn-primary !py-2.5">See Academy</Link>
