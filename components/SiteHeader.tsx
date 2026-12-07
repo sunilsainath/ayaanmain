@@ -17,7 +17,6 @@ const NAV: NavGroup[] = [
     label: "About",
     children: [
       { label: "Our Institute", href: "/about", desc: "Director, method and results" },
-      { label: "Aspirant Corner", href: "/academy", desc: "Campus, academics and hostels" },
       { label: "Gallery", href: "/gallery", desc: "Campus life, awards and toppers" },
       { label: "Alumni", href: "/alumni", desc: "Where our students are now" },
     ],
@@ -31,13 +30,7 @@ const NAV: NavGroup[] = [
       { label: "Army / Navy / Airforce", href: "/courses", desc: "Defence entries" },
     ],
   },
-  {
-    label: "Campus Life",
-    children: [
-      { label: "Aspirant Corner", href: "/academy", desc: "Campus, academics and hostels" },
-      { label: "Contact", href: "/contact", desc: "Visit an Ayaan institute near you" },
-    ],
-  },
+  { label: "Aspirant Corner", href: "/academy" },
   { label: "Contact", href: "/contact" },
 ];
 
