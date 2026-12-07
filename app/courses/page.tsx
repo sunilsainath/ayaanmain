@@ -22,7 +22,17 @@ export default function CoursesPage() {
   useEffect(() => {
     fetch("/api/courses")
       .then((r) => r.json())
-      .then((d) => Array.isArray(d) && d.length > 0 && setCourseDetails(d))
+      .then((d) => {
+        if (!Array.isArray(d) || d.length === 0) return;
+        // The DB rows carry fees/durations, but their image column can be empty
+        // (live DB is). Keep the curated course images so production matches
+        // the local design instead of showing generic dummy pictures.
+        const merged = d.map((c: any) => {
+          const fb = fallbackDetails.find((f) => f.slug === c.slug);
+          return { ...fb, ...c, image: c.image || fb?.image || dummyForCourse(c.slug) };
+        });
+        setCourseDetails(merged as CourseDetail[]);
+      })
       .catch(() => {});
     fetch("/api/fees", { cache: "no-store" })
       .then((r) => r.json())
