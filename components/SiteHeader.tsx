@@ -25,9 +25,9 @@ const NAV: NavGroup[] = [
     label: "Courses",
     children: [
       { label: "All Courses", href: "/courses", desc: "SI PC, Groups, SSC GD, Defence" },
-      { label: "SI PC", href: "/courses", desc: "Sub-Inspector and Constable" },
-      { label: "Groups 1–4", href: "/courses", desc: "State services" },
-      { label: "Army / Navy / Airforce", href: "/courses", desc: "Defence entries" },
+      { label: "SI PC", href: "/courses?course=si-pc", desc: "Sub-Inspector and Constable" },
+      { label: "Groups 1–4", href: "/courses?course=groups", desc: "State services" },
+      { label: "Army / Navy / Airforce", href: "/courses?course=army", desc: "Defence entries" },
     ],
   },
   { label: "Aspirant Corner", href: "/academy" },

@@ -1,6 +1,7 @@
 "use client";
 import PageHero from "@/components/PageHero";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { courseDetails as fallbackDetails } from "@/data/courseDetails";
 import { dummyForCourse } from "@/lib/dummyImages";
@@ -9,8 +10,9 @@ import { nk, matchCourseRows } from "@/lib/fees";
 type Tab = "overview" | "prereq" | "notification" | "syllabus";
 type CourseDetail = (typeof fallbackDetails)[number];
 
-export default function CoursesPage() {
+function CoursesPageInner() {
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
+  const searchParams = useSearchParams();
   const [tab, setTab] = useState<Tab>("overview");
   const [q, setQ] = useState("");
   const [courseDetails, setCourseDetails] = useState<CourseDetail[]>(fallbackDetails);
@@ -18,6 +20,10 @@ export default function CoursesPage() {
   const [feeDurSel, setFeeDurSel] = useState<string>("");
   const [feeBrSel, setFeeBrSel] = useState<string>("");
   const [branchOptions, setBranchOptions] = useState<string[]>(["Warangal", "Hyderabad", "Hanamkonda", "Bollikunta (Residential)"]);
+
+  useEffect(() => {
+    setActiveSlug(searchParams.get("course"));
+  }, [searchParams]);
 
   useEffect(() => {
     fetch("/api/courses")
@@ -326,5 +332,13 @@ export default function CoursesPage() {
         </div>
       </section>
     </div>
+  );
+}
+
+export default function CoursesPage() {
+  return (
+    <Suspense fallback={<div className="container-soft py-16 text-center text-sm text-slate-500">Loading courses…</div>}>
+      <CoursesPageInner />
+    </Suspense>
   );
 }
