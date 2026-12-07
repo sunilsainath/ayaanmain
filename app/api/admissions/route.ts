@@ -45,8 +45,8 @@ export async function POST(req: NextRequest) {
   }
 
   // Duration (snapshot)
-  let durationName = "3 Months";
-  let durationMonths = 3;
+  let durationName = "6 Months";
+  let durationMonths = 6;
   if (durationId) {
     const d = await prisma.duration.findUnique({ where: { id: String(durationId) } });
     if (!d || !d.active) return NextResponse.json({ error: "Invalid or inactive duration" }, { status: 400 });

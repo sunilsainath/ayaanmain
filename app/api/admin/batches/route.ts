@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { scopeFromAuth, resolveBranchFilter, canActOn, forbidBranch } from "@/lib/branch-scope";
 import { addMonths, audit } from "@/lib/identifiers";
 
-function parseMonths(s: any, fallback = 3): number {
+function parseMonths(s: any, fallback = 6): number {
   const n = Number(s);
   if (n > 0) return Math.round(n);
   const str = String(s || "");

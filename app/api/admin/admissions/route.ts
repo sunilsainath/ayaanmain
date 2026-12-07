@@ -186,7 +186,7 @@ export async function POST(req: NextRequest) {
         if (Number(b.filled) >= Number(b.seats)) throw new Error(`Batch is full (${b.filled}/${b.seats})`);
 
         const startDate = body.admissionStartDate ? new Date(body.admissionStartDate) : admission.admissionStartDate ? new Date(admission.admissionStartDate) : new Date(b.startDate);
-        const months = admission.durationMonths || 3;
+        const months = admission.durationMonths || 6;
         const endDate = addMonths(startDate, months);
 
         const { year: sy, seq: ss } = await txCounter(tx, "stu");

@@ -597,7 +597,7 @@ function RagTab() {
   );
 }
 
-const EMPTY_BATCH = { id: "", name: "", course: "SI PC", mode: "Residential", branch: "Warangal", slot: "", days: "", startDate: "2026-10-01", endDate: "", seats: 40, filled: 0, duration: "3 Months", durationMonths: 3, status: "open", isActive: true, note: "" };
+const EMPTY_BATCH = { id: "", name: "", course: "SI PC", mode: "Residential", branch: "Warangal", slot: "", days: "", startDate: "2026-10-01", endDate: "", seats: 40, filled: 0, duration: "6 Months", durationMonths: 6, status: "open", isActive: true, note: "" };
 
 function BatchesTab({ campus = "" }: { campus?: string }) {
   const [list, setList] = useState<any[]>([]);
@@ -655,7 +655,7 @@ function BatchesTab({ campus = "" }: { campus?: string }) {
     slot: b.slot || "", days: b.days || "",
     startDate: b.startDate ? new Date(b.startDate).toISOString().slice(0, 10) : "",
     endDate: b.endDate ? new Date(b.endDate).toISOString().slice(0, 10) : "",
-    seats: b.seats, filled: b.filled, duration: b.duration, durationMonths: b.durationMonths || 3,
+    seats: b.seats, filled: b.filled, duration: b.duration, durationMonths: b.durationMonths || 6,
     status: b.status, isActive: b.isActive !== false, note: b.note || "",
   });
 
@@ -712,10 +712,9 @@ function BatchesTab({ campus = "" }: { campus?: string }) {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <div><label className="text-xs text-slate-500">Capacity *</label><input type="number" min={1} value={form.seats} onChange={(e) => setForm({ ...form, seats: Number(e.target.value) })} className="mt-1 w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" /></div>
             <div><label className="text-xs text-slate-500">Enrolled</label><input type="number" min={0} value={form.filled} onChange={(e) => setForm({ ...form, filled: Number(e.target.value) })} className="mt-1 w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" /></div>
-            <div><label className="text-xs text-slate-500">Duration (months)</label><input type="number" min={1} value={form.durationMonths} onChange={(e) => setForm({ ...form, durationMonths: Number(e.target.value), duration: `${e.target.value} Months` })} className="mt-1 w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" /></div>
+            <div><label className="text-xs text-slate-500">Duration *</label><select value={form.durationMonths} onChange={(e) => { const m = Number(e.target.value); setForm({ ...form, durationMonths: m, duration: m === 12 ? "1 Year" : "6 Months" }); }} className="mt-1 w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm"><option value={6}>6 Months — Short term</option><option value={12}>1 Year — Long term</option></select></div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input value={form.duration} onChange={(e) => setForm({ ...form, duration: e.target.value })} placeholder="Duration label" className="px-3 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className="px-3 py-2.5 rounded-xl border border-slate-200 text-sm"><option value="open">open</option><option value="closed">closed</option></select>
             <label className="flex items-center gap-2 text-sm px-3"><input type="checkbox" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} /> Active</label>
           </div>
@@ -3167,7 +3166,7 @@ function MastersTab() {
           <input value={cForm.slug} onChange={(e) => setCForm({ ...cForm, slug: e.target.value })} placeholder="Slug (e.g., si-pc, groups, ssc-gd)" className="w-full min-w-0 px-3 py-2 rounded-xl border text-sm bg-white" />
           <input value={cForm.title} onChange={(e) => setCForm({ ...cForm, title: e.target.value })} placeholder="Title (e.g., Sub-Inspector (SI))" className="w-full min-w-0 px-3 py-2 rounded-xl border text-sm bg-white" />
           <input value={cForm.fee} onChange={(e) => setCForm({ ...cForm, fee: e.target.value })} placeholder="Fee (e.g., ₹35,000 Residential)" className="w-full min-w-0 px-3 py-2 rounded-xl border text-sm bg-white" />
-          <input value={cForm.duration} onChange={(e) => setCForm({ ...cForm, duration: e.target.value })} placeholder="Duration (e.g., 3-4 Months)" className="w-full min-w-0 px-3 py-2 rounded-xl border text-sm bg-white" />
+          <input value={cForm.duration} onChange={(e) => setCForm({ ...cForm, duration: e.target.value })} placeholder="Duration (e.g., Short term 6 Months • Long term 1 Year)" className="w-full min-w-0 px-3 py-2 rounded-xl border text-sm bg-white" />
           <input value={cForm.eligibility} onChange={(e) => setCForm({ ...cForm, eligibility: e.target.value })} placeholder="Eligibility (e.g., Graduation)" className="w-full min-w-0 px-3 py-2 rounded-xl border text-sm bg-white" />
           <div className="flex flex-wrap gap-2 items-center">
             <button onClick={saveC} className="px-4 py-2 rounded-full bg-[#3e2723] text-white text-xs">{cForm.id ? "Update" : "Add"}</button>

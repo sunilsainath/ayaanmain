@@ -17,10 +17,8 @@ function parseMonths(s: string | null): number {
 async function main() {
   // Durations
   const durations = [
-    { name: "3 Months", months: 3 },
     { name: "6 Months", months: 6 },
     { name: "1 Year", months: 12 },
-    { name: "2 Years", months: 24 },
   ];
   for (const d of durations) {
     await prisma.duration.upsert({ where: { name: d.name }, update: { months: d.months, active: true }, create: { ...d, active: true } });
