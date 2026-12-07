@@ -10,6 +10,7 @@ import { ArmySilhouetteLarge } from "@/components/deco/ArmySilhouette";
 import { GovtSilhouetteLarge } from "@/components/deco/GovtSilhouette";
 import HeroCarousel from "@/components/HeroCarousel";
 import GalleryGrid from "@/components/GalleryGrid";
+import MediaSection from "@/components/MediaSection";
 import { HOME_GALLERY } from "@/lib/gallery";
 import AnimatedNumber from "@/components/AnimatedNumber";
 
@@ -23,6 +24,93 @@ const LEVEL_IMAGES: Record<1 | 2 | 3, string> = {
   2: "/images/level2.png",
   3: "/images/level3.png",
 };
+
+const TRAINING_LEVELS = [
+  {
+    n: 1 as const,
+    title: "Intensive Competitive Foundation",
+    objective: "Build strong fundamentals and establish discipline.",
+    written: [
+      "Comprehensive classroom training delivered by our panel of experienced and expert faculty.",
+      "Systematic completion of the prescribed syllabus with a strong emphasis on conceptual understanding.",
+      "Daily chapter-wise explanations and assessments.",
+      "Regular practice tests to evaluate understanding and learning progress.",
+      "Dedicated doubt-clarification sessions to address individual learning challenges.",
+      "Weekly Grand Tests covering the syllabus completed during the week.",
+    ],
+    physical: [
+      {
+        title: "Physical Training – Foundation Level",
+        items: [
+          "Basic fitness and endurance development.",
+          "Bodyweight strength-training exercises.",
+          "Fundamental stretching and flexibility exercises.",
+          "Introduction to physical training routines and discipline.",
+        ],
+      },
+    ],
+  },
+  {
+    n: 2 as const,
+    title: "Aspirant-to-Competitor Path",
+    objective: "Strengthen performance and develop competitive readiness.",
+    written: [
+      "Continued comprehensive academic classes covering the prescribed syllabus.",
+      "Subject-wise assessments to evaluate individual subject proficiency.",
+      "Weekly Grand Tests to monitor overall preparation.",
+      "Regular full-length and syllabus-based mock examinations.",
+      "Detailed explanations and performance analysis of test questions.",
+      "Dedicated doubt-clarification sessions with faculty.",
+    ],
+    physical: [
+      {
+        title: "Physical Training – Advanced Level",
+        items: [
+          "CrossFit-based fitness and conditioning programmes.",
+          "Advanced strength training using weights.",
+          "Structured gym-based training.",
+          "Progressive endurance, stamina, and strength development.",
+          "Focused preparation to improve overall physical performance.",
+        ],
+      },
+    ],
+  },
+  {
+    n: 3 as const,
+    title: "Final Selection Preparation",
+    objective: "Maximise examination performance and prepare for final physical selection.",
+    written: [
+      "Exam-oriented teaching and explanations by our expert faculty panel.",
+      "Focused preparation based on subject-wise and topic-wise marks weightage.",
+      "Daily doubt-clarification sessions with faculty.",
+      "Personalised examination mentorship directly from Chairman, Dr. Md. Anwar.",
+      "Pre-final examinations with detailed explanations and performance evaluation.",
+      "Full-length mock examinations simulating actual examination conditions.",
+      "Dedicated full-day study schedules with continuous faculty support and doubt clarification.",
+      "Targeted revision strategies to improve accuracy, speed, and examination performance.",
+    ],
+    physical: [
+      {
+        title: "Physical Training – Final Selection Preparation",
+        items: ["Specialised training focused on the practical requirements and techniques of the respective recruitment examinations."],
+      },
+      {
+        title: "Running Events",
+        items: [
+          "1600-metre running: Final-stage practice, endurance development, pacing, and running techniques.",
+          "100-metre sprint (AP): Event-specific practice, speed development, sprinting techniques, and performance improvement.",
+        ],
+      },
+      {
+        title: "Field Events",
+        items: [
+          "Long Jump: Final-stage practice, jumping techniques, take-off, landing, and performance improvement.",
+          "Shot Put (TS): Final-stage practice, throwing techniques, strength, and event-specific performance improvement.",
+        ],
+      },
+    ],
+  },
+];
 
 const coursesData = [
   { id: 1, slug: "si-pc", title: "SI PC", tag: "SI PC", meta: "Sub-Inspector + Constable • One Track", desc: "SI Sub-Inspector and Police Constable (PC) together — full written syllabus, daily tests and ground physical training.", points: ["Both SI & PC syllabus", "1600m, long jump, high jump", "Weekly grands + explanation", "Director-led ground training"], popular: true, image: courseImg("si-pc") },
@@ -250,21 +338,6 @@ export default function Home() {
         </div>
       </section>
 
-      <SectionDivider variant="zigzag" />
-      <section className="container-soft mt-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
-            <div className="text-xs font-bold tracking-widest text-sky-700">GALLERY</div>
-            <h2 className="mt-2 font-display font-bold text-2xl text-navy-900">Inside Ayaan — campus life</h2>
-            <p className="mt-1 text-sm text-slate-600 max-w-2xl">Classrooms, daily tests, morning assembly and ground training. Results, awards and events are in the full gallery.</p>
-          </div>
-          <Link href="/gallery" className="text-sm font-medium text-navy-800 hover:underline">View full gallery →</Link>
-        </div>
-        <div className="mt-5">
-          <GalleryGrid items={HOME_GALLERY} limit={6} showFilters={false} layout="grid" showBadges={false} />
-        </div>
-      </section>
-
       <SectionDivider variant="wave" />
       <section className="container-soft mt-2">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -284,25 +357,53 @@ export default function Home() {
       <section className="container-soft mt-8 relative">
         <div className="card overflow-hidden relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            <div className="lg:col-span-5 p-6 lg:p-8">
-              <div className="badge bg-sky-50 border-sky-100 text-sky-700">ACADEMICS + PHYSICAL</div>
-              <h2 className="mt-4 font-display font-bold text-[26px] leading-tight text-navy-900">A system that makes you complete — in class and on the ground.</h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">Academic classes, daily tests and doubt sessions run alongside three levels of physical training — one campus, one timetable.</p>
+            <div className="lg:col-span-4 p-6 lg:p-8">
+              <div className="badge bg-sky-50 border-sky-100 text-sky-700">AYAAN — THREE-LEVEL TRAINING</div>
+              <h2 className="mt-4 font-display font-bold text-[26px] leading-tight text-navy-900">A structured journey from aspirant to final selection.</h2>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">Three progressive levels that strengthen academic knowledge, physical fitness and the skills required to succeed in competitive examinations and physical selection tests.</p>
               <div className="mt-6 flex gap-2 p-1 rounded-full bg-slate-100 border-2 border-slate-300 shadow-sm w-fit">{[1, 2, 3].map((n) => (<button key={n} onClick={() => setLevel(n as 1 | 2 | 3)} className={`px-4 py-1.5 rounded-full text-sm font-medium transition ${level === n ? "bg-[#3e2723] text-white shadow-sm" : "text-slate-600 hover:bg-white"}`}>Level {n}</button>))}</div>
-              <div className="mt-5">{level === 1 && (<div><div className="font-semibold text-navy-900">Level 1 — Daily Practice</div><div className="text-sm text-slate-600 mt-1">100m / 200m / 400m track. Speed & endurance, everyday.</div></div>)}{level === 2 && (<div><div className="font-semibold text-navy-900">Level 2 — Strength</div><div className="text-sm text-slate-600 mt-1">Gym, functional, core. Build the engine for events.</div></div>)}{level === 3 && (<div><div className="font-semibold text-navy-900">Level 3 — Events</div><div className="text-sm text-slate-600 mt-1">High Jump, Long Jump, Shot-put. Sand & Mud tracks.</div></div>)}</div>
-              <div className="mt-6 grid gap-2">{[{ t: "Academics by senior faculty", d: "Subject-wise classes, Telugu & English, current competition level." },{ t: "Daily tests & doubt sessions", d: "Evening test with explanation, night doubts, monthly model tests." },{ t: "Physical by Director himself", d: "International athlete, NSG champion — leads every ground session." },{ t: "Preparation by design", d: "4am study • Daily test • Night doubts • Grands" }].map((r) => (<div key={r.t} className="flex gap-3 p-3 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition cursor-default"><span className="mt-0.5 w-6 h-6 rounded-full bg-navy-900 text-white grid place-items-center text-xs shrink-0">✓</span><div><div className="text-sm font-semibold text-navy-900">{r.t}</div><div className="text-sm text-slate-600">{r.d}</div></div></div>))}</div>
-              <div className="mt-6 flex gap-3"><Link href="/academy" className="btn-primary !py-2.5">See Facilities</Link><Link href="/contact" className="btn-ghost !py-2.5">Check Fees</Link></div>
+              <div className="mt-4 card p-2"><div className={`rounded-2xl h-[180px] border transition ${level === 1 ? "bg-sky-50 border-sky-200" : level === 2 ? "bg-amber-50 border-amber-200" : "bg-emerald-50 border-emerald-200"}`}><img src={LEVEL_IMAGES[level]} alt={`Level ${level}`} className="h-[180px] w-full rounded-lg object-contain" /></div></div>
+              <div className="mt-5 flex gap-3"><Link href="/academy" className="btn-primary !py-2.5">See Facilities</Link><Link href="/contact" className="btn-ghost !py-2.5">Check Fees</Link></div>
             </div>
-            <div className="lg:col-span-7 bg-slate-50 p-6 lg:p-8">
-              <div className="card p-2"><div className={`rounded-2xl h-[220px] border transition ${level === 1 ? "bg-sky-50 border-sky-200" : level === 2 ? "bg-amber-50 border-amber-200" : "bg-emerald-50 border-emerald-200"}`}><img src={LEVEL_IMAGES[level]} alt={`Level ${level}`} className="h-[220px] w-full rounded-lg object-contain" /></div><div className="mt-3 grid grid-cols-3 gap-2 text-center"><div className={`p-3 rounded-xl border ${level === 1 ? "bg-navy-900 text-white border-navy-900" : "bg-white border-slate-200"}`}><div className="text-xs font-bold">Level 1</div><div className="text-xs opacity-80">Track</div></div><div className={`p-3 rounded-xl border ${level === 2 ? "bg-navy-900 text-white border-navy-900" : "bg-white border-slate-200"}`}><div className="text-xs font-bold">Level 2</div><div className="text-xs opacity-80">Strength</div></div><div className={`p-3 rounded-xl border ${level === 3 ? "bg-navy-900 text-white border-navy-900" : "bg-white border-slate-200"}`}><div className="text-xs font-bold">Level 3</div><div className="text-xs opacity-80">Events</div></div></div></div>
-              <div className="mt-4 grid sm:grid-cols-2 gap-4"><div className="card p-5 interactive-card"><div className="text-sm font-semibold text-navy-900">24×7 Study & Library</div><div className="text-sm text-slate-600 mt-1">Study hall + doubts always open. Dietary hostel: eggs, milk, ragi malt.</div></div><div className="card p-5 bg-navy-900 text-white border-navy-900"><div className="text-sm font-semibold">Separate Hostels</div><div className="text-sm text-white/70 mt-1">Boys & Girls blocks. Canteen, hygiene, discipline.</div></div></div>
-              <div className="mt-4 card p-5 border-sky-100 bg-sky-50/60">
-                <div className="text-sm font-semibold text-navy-900">Academic training — the other half of the system</div>
-                <div className="text-sm text-slate-600 mt-1">Subject-wise classes by senior faculty, chapter tests, study material and individual mentoring. Low scorers get extra sessions instead of being left behind.</div>
-                <div className="mt-3 flex flex-wrap gap-1.5 text-xs"><span className="px-2 py-1 rounded-full bg-white border border-slate-200">Daily classes</span><span className="px-2 py-1 rounded-full bg-white border border-slate-200">Weekly grand tests</span><span className="px-2 py-1 rounded-full bg-white border border-slate-200">Doubt clearing</span><span className="px-2 py-1 rounded-full bg-white border border-slate-200">Telugu & English</span></div>
-              </div>
+            <div className="lg:col-span-8 bg-slate-50 p-6 lg:p-8">
+              {(() => {
+                const lv = TRAINING_LEVELS[level - 1];
+                return (
+                  <div>
+                    <div className="text-xs font-bold tracking-widest text-sky-700">LEVEL {lv.n}</div>
+                    <h3 className="mt-1 font-display font-bold text-xl sm:text-2xl text-navy-900">{lv.title}</h3>
+                    <div className="mt-2 text-sm text-slate-600"><span className="font-semibold text-navy-900">Objective:</span> {lv.objective}</div>
+                    <div className="mt-5 grid md:grid-cols-2 gap-4">
+                      <div className="card p-4">
+                        <div className="text-sm font-semibold text-navy-900">Written Examination Preparation</div>
+                        <ul className="mt-2 grid gap-1.5">{lv.written.map((w) => (<li key={w} className="text-sm text-slate-600 flex gap-2"><span className="text-emerald-600 shrink-0">&#8226;</span><span>{w}</span></li>))}</ul>
+                      </div>
+                      <div className="grid gap-4">
+                        {lv.physical.map((g) => (
+                          <div key={g.title} className="card p-4">
+                            <div className="text-sm font-semibold text-navy-900">{g.title}</div>
+                            <ul className="mt-2 grid gap-1.5">{g.items.map((it) => (<li key={it} className="text-sm text-slate-600 flex gap-2"><span className="text-emerald-600 shrink-0">&#8226;</span><span>{it}</span></li>))}</ul>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
             </div>
           </div>
+        </div>
+        <div className="mt-6 rounded-3xl bg-navy-900 text-white p-6 lg:p-8">
+          <div className="text-xs font-bold tracking-widest text-sky-300">OUR THREE-LEVEL TRAINING PHILOSOPHY</div>
+          <div className="mt-4 grid sm:grid-cols-3 gap-4">
+            {[{ n: "Level 1", t: "Learn the Fundamentals." }, { n: "Level 2", t: "Develop Competitive Ability." }, { n: "Level 3", t: "Prepare for Final Selection." }].map((p) => (
+              <div key={p.n} className="rounded-2xl bg-white/10 border border-white/15 p-4">
+                <div className="text-xs font-semibold text-sky-300">{p.n}</div>
+                <div className="mt-1 font-display font-bold">{p.t}</div>
+              </div>
+            ))}
+          </div>
+          <p className="mt-5 text-sm text-white/80 max-w-3xl">At Ayaan, we do not just prepare candidates for examinations. We mentor, train, and guide every aspirant through a structured journey towards their goal of joining the uniformed services.</p>
         </div>
       </section>
 
@@ -337,6 +438,24 @@ export default function Home() {
         <div className="flex items-center justify-between"><h3 className="font-display font-bold text-xl text-navy-900">Visit an Ayaan Institute near you</h3><span className="text-xs px-3 py-1.5 rounded-full bg-white border border-slate-200">3 institutes • Open 9am – 8pm</span></div>
         <div className="mt-4 flex gap-2 overflow-auto scrollbar-none pb-2">{campuses.map((c, idx) => (<button key={c.title} onClick={() => setCampus(idx)} className={`shrink-0 px-4 py-2 rounded-full border text-sm font-medium transition ${campus === idx ? "bg-[#3e2723] text-white border-[#2b1b18] shadow-sm" : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"}`}>{c.title.split("—")[0].trim()}</button>))}</div>
         <div className="card overflow-hidden"><div className="grid grid-cols-1 lg:grid-cols-12"><div className="lg:col-span-5 p-6"><div className="text-sm font-semibold text-navy-900">{campuses[campus].title}</div><div className="mt-2 text-sm leading-relaxed text-slate-600">{campuses[campus].addr}</div><div className="mt-3 inline-flex px-3 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-xs text-slate-700">{campuses[campus].note}</div><div className="mt-4 flex gap-2"><a href="tel:+918886667222" className="flex-1 py-2.5 rounded-full bg-[#3e2723] text-white text-sm font-medium grid place-items-center hover:bg-[#4a2f2a]">{campuses[campus].ph} →</a><a href="https://api.whatsapp.com/send?phone=918886667222" target="_blank" className="px-5 py-2.5 rounded-full border border-slate-200 text-sm font-medium hover:bg-slate-50 grid place-items-center">WhatsApp</a></div><div className="mt-3"><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${campuses[campus].title}, ${campuses[campus].addr}`)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-navy-800 hover:underline">Get Directions →</a></div><div className="mt-4 flex flex-wrap gap-2 text-xs text-slate-500"><span className="px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800">Open daily 9am – 8pm</span><span className="px-3 py-1.5 rounded-full bg-white border border-slate-200">Free parking</span></div></div><div className="lg:col-span-7 bg-slate-100 min-h-[260px] sm:min-h-[300px] lg:min-h-[360px] border-t lg:border-t-0 lg:border-l border-slate-200 grid place-items-center p-4"><div className="w-full h-[220px] rounded-2xl bg-white border border-slate-200 grid place-items-center text-sm text-slate-500 relative overflow-hidden"><div className="absolute inset-0 opacity-40" style={{ backgroundImage: `linear-gradient(#e2e8f0 1px, transparent 1px), linear-gradient(90deg, #e2e8f0 1px, transparent 1px)`, backgroundSize: "20px 20px" }} /><div className="relative text-center"><div className="w-12 h-12 rounded-full bg-navy-900 text-white grid place-items-center mx-auto">📍</div><div className="mt-2 font-medium text-navy-900">{campuses[campus].title}</div><Link href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${campuses[campus].title}, ${campuses[campus].addr}`)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-medium text-navy-900 hover:underline">Map Preview • Tap to open in Google Maps</Link></div></div></div></div></div>
+      </section>
+
+      <SectionDivider variant="zigzag" />
+      <MediaSection />
+
+      <SectionDivider variant="wave" />
+      <section className="container-soft mt-8 mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <div className="text-xs font-bold tracking-widest text-sky-700">GALLERY</div>
+            <h2 className="mt-2 font-display font-bold text-2xl text-navy-900">Inside Ayaan — campus life</h2>
+            <p className="mt-1 text-sm text-slate-600 max-w-2xl">Classrooms, daily tests, morning assembly and ground training. Results, awards and events are in the full gallery.</p>
+          </div>
+          <Link href="/gallery" className="text-sm font-medium text-navy-800 hover:underline">View full gallery →</Link>
+        </div>
+        <div className="mt-5">
+          <GalleryGrid items={HOME_GALLERY} limit={6} showFilters={false} layout="grid" showBadges={false} />
+        </div>
       </section>
 
       {showJoin && (

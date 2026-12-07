@@ -9,11 +9,11 @@ import { BRAND } from "@/lib/brand";
 import { LOGO_SVG_INLINE } from "@/lib/logoInline";
 import { compressImage, formatBytes } from "@/lib/image-client";
 
-type Tab = "dashboard" | "rag" | "batches" | "banner" | "admissions" | "payments" | "students" | "finance" | "leads" | "alumni" | "store" | "fees" | "expenses" | "orders" | "dues" | "masters" | "admins" | "carousel" | "email" | "activity" | "complaints";
+type Tab = "dashboard" | "rag" | "batches" | "banner" | "admissions" | "payments" | "students" | "finance" | "leads" | "alumni" | "store" | "fees" | "expenses" | "orders" | "dues" | "masters" | "admins" | "carousel" | "email" | "activity" | "complaints" | "media";
 type Role = "super_admin" | "finance" | "admissions";
 
 const roleTabs: Record<Role, Tab[]> = {
-  super_admin: ["dashboard", "activity", "complaints", "store", "orders", "alumni", "leads", "payments", "students", "finance", "dues", "expenses", "admissions", "rag", "batches", "masters", "banner", "fees", "admins", "carousel", "email"],
+  super_admin: ["dashboard", "activity", "complaints", "store", "orders", "alumni", "leads", "payments", "students", "finance", "dues", "expenses", "admissions", "rag", "batches", "masters", "banner", "fees", "admins", "carousel", "email", "media"],
   finance: ["dashboard", "activity", "payments", "finance", "dues", "expenses", "orders", "fees"],
   admissions: ["dashboard", "complaints", "admissions", "leads", "students", "alumni"],
 };
@@ -55,6 +55,7 @@ const allTabs: TabMeta[] = [
 
   { id: "masters", label: "Catalog", group: "content", desc: "Courses, durations, add-ons, campuses" },
   { id: "carousel", label: "Carousel", group: "content", desc: "Home page carousel" },
+  { id: "media", label: "Media", group: "content", desc: "YouTube links for Ayaan Media" },
   { id: "banner", label: "Banner", group: "content", desc: "Top announcement" },
   { id: "email", label: "Email", group: "content", desc: "Send updates to users" },
   { id: "rag", label: "RAG", group: "content", desc: "Chatbot knowledge" },
@@ -480,6 +481,7 @@ if (d.mustChangePassword) setMustChange(true);
           {tab === "masters" && <MastersTab />}
           {tab === "admins" && <AdminsTab />}
           {tab === "carousel" && <CarouselTab />}
+          {tab === "media" && <MediaTab />}
           {tab === "email" && <EmailTab />}
           {tab === "activity" && <ActivityTab campus={campus} />}
           {tab === "complaints" && <ComplaintsTab campus={campus} />}
@@ -2372,6 +2374,112 @@ function StoreStockTab() {
             <button onClick={() => { setEditing(null); setForm({ id: "", name: "", price: 0, category: "Gear", stock: 0, threshold: 5, sku: "", image: "", sizes: "" }); }} className="px-4 py-2.5 rounded-full border border-slate-200 text-sm">Clear</button>
           </div>
           <div className="text-xs text-slate-400">Stock 0 = Out of stock (button disabled on store). Low stock shows amber badge.</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MediaTab() {
+  const [list, setList] = useState<any[]>([]);
+  const [form, setForm] = useState({ id: "", title: "", url: "", active: true, sortOrder: "0" });
+  const [saving, setSaving] = useState(false);
+
+  const load = () =>
+    fetch("/api/admin/media", { credentials: "same-origin", cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => Array.isArray(d) && setList(d))
+      .catch(() => {});
+
+  useEffect(() => { load(); }, []);
+
+  const save = async () => {
+    if (!form.url.trim()) return alert("Paste a YouTube link");
+    setSaving(true);
+    const r = await fetch("/api/admin/media", {
+      credentials: "same-origin",
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: form.id || undefined, title: form.title, url: form.url, active: form.active, sortOrder: Number(form.sortOrder) || 0 }),
+    });
+    setSaving(false);
+    const d = await r.json().catch(() => ({}));
+    if (r.ok) {
+      setForm({ id: "", title: "", url: "", active: true, sortOrder: "0" });
+      load();
+    } else {
+      alert(d.error || "Could not save the link");
+    }
+  };
+
+  const del = async (id: string) => {
+    if (!confirm("Delete this YouTube link?")) return;
+    const r = await fetch(`/api/admin/media?id=${encodeURIComponent(id)}`, { method: "DELETE", credentials: "same-origin" });
+    if (!r.ok) {
+      const d = await r.json().catch(() => ({}));
+      alert(d.error || "Delete failed");
+    }
+    load();
+  };
+
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="lg:col-span-5 card p-6 h-fit">
+        <h2 className="font-semibold text-navy-900">{form.id ? "Edit video link" : "Post a YouTube link"}</h2>
+        <p className="text-sm text-slate-500">Links appear in the “Ayaan Media” section on the home page, in the order below.</p>
+
+        <div className="mt-4 grid gap-3">
+          <div>
+            <label className="text-xs font-medium text-slate-600">YouTube URL *</label>
+            <input value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} placeholder="https://www.youtube.com/watch?v=..." className="mt-1 w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label className="text-xs font-medium text-slate-600">Title</label>
+            <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="e.g., Campus tour — Warangal residential academy" maxLength={160} className="mt-1 w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-xs font-medium text-slate-600">Order</label>
+              <input value={form.sortOrder} onChange={(e) => setForm({ ...form, sortOrder: e.target.value })} inputMode="numeric" className="mt-1 w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div className="flex items-end">
+              <button onClick={() => setForm({ ...form, active: !form.active })} className={`w-full py-2.5 rounded-xl border-2 text-sm font-medium ${form.active ? "bg-emerald-50 border-emerald-200 text-emerald-700" : "bg-slate-50 border-slate-200 text-slate-500"}`}>
+                {form.active ? "Active" : "Hidden"}
+              </button>
+            </div>
+          </div>
+          <button onClick={save} disabled={saving} className="btn-primary justify-center disabled:opacity-60">
+            {saving ? "Saving…" : form.id ? "Update link" : "Post link"}
+          </button>
+          {form.id && (
+            <button onClick={() => setForm({ id: "", title: "", url: "", active: true, sortOrder: "0" })} className="text-xs text-slate-500 hover:underline">
+              Cancel edit
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div className="lg:col-span-7 card p-6">
+        <h2 className="font-semibold text-navy-900">Posted videos • {list.length}</h2>
+        <div className="mt-4 grid gap-2">
+          {list.length === 0 && (
+            <div className="text-sm text-slate-500">
+              No links yet. The home page shows placeholder cards until you post the first link.
+            </div>
+          )}
+          {list.map((v) => (
+            <div key={v.id} className="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50">
+              <div className="min-w-0 flex-1">
+                <div className="text-sm font-semibold text-navy-900 truncate">{v.title || v.url}</div>
+                <div className="text-xs text-slate-500 truncate">{v.url}</div>
+              </div>
+              <span className={`text-[10px] px-2 py-1 rounded-full border shrink-0 ${v.active ? "bg-emerald-50 border-emerald-200 text-emerald-700" : "bg-slate-100 border-slate-200 text-slate-500"}`}>
+                {v.active ? "Active" : "Hidden"}
+              </span>
+              <button onClick={() => setForm({ id: v.id, title: v.title || "", url: v.url, active: !!v.active, sortOrder: String(v.sortOrder ?? 0) })} className="text-xs font-medium text-sky-700 hover:underline shrink-0">Edit</button>
+              <button onClick={() => del(v.id)} className="text-xs font-medium text-red-600 hover:underline shrink-0">Delete</button>
+            </div>
+          ))}
         </div>
       </div>
     </div>
