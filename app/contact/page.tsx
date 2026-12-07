@@ -22,7 +22,7 @@ export default function ContactPage() {
         subtitle="Get directions, branch details and timings • Open daily 9am – 8pm • +91 88866 67222"
         actions={
           <>
-            <Link href="/admission" className="btn-violet">Register Online</Link>
+            <Link href="/admission" className="btn-violet">Registration</Link>
             <a href="https://api.whatsapp.com/send?phone=918886667222" target="_blank" rel="noreferrer" className="px-6 py-3 rounded-full bg-white/10 border border-white/20 text-white text-sm font-semibold">WhatsApp us</a>
           </>
         }

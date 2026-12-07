@@ -216,7 +216,7 @@ export default function AlumniPage() {
           <div className="font-semibold text-navy-900">Your story next?</div>
           <div className="text-sm text-slate-600 mt-1">Join a batch, get your uniform, share your journey.</div>
           <div className="mt-4 flex gap-2 justify-center">
-            <Link href="/admission" className="btn-violet">Register Online</Link>
+            <Link href="/admission" className="btn-violet">Registration</Link>
             <Link href="/contact" className="btn-ghost">Visit Campus</Link>
           </div>
         </div>

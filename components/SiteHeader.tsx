@@ -212,7 +212,7 @@ export default function SiteHeader() {
             ) : (
               <Link href="/login" className="btn-brown !px-4 !py-2 text-sm whitespace-nowrap">Login</Link>
             )}
-            <Link href="/admission" className="btn-violet !px-5 !py-2.5 text-sm whitespace-nowrap">Register Online</Link>
+            <Link href="/admission" className="btn-violet !px-5 !py-2.5 text-sm whitespace-nowrap">Registration</Link>
           </div>
 
           <button
@@ -280,7 +280,7 @@ export default function SiteHeader() {
             )}
 
             <div className="mt-3 grid gap-2">
-              <Link href="/admission" onClick={() => setDrawer(false)} className="btn-violet justify-center">Register Online</Link>
+              <Link href="/admission" onClick={() => setDrawer(false)} className="btn-violet justify-center">Registration</Link>
               {auth ? (
                 <>
                   <Link href={auth.isAdmin ? "/admin" : "/account"} onClick={() => setDrawer(false)} className="w-full py-3 rounded-xl bg-white border-2 border-slate-300 shadow-sm grid place-items-center text-sm font-medium">

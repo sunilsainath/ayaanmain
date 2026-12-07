@@ -31,7 +31,7 @@ export default function AcademyPage() {
         subtitle="Own campus — classroom, grounds and hostel within 100m. Academic classes by senior faculty. Physical training by the Director himself. Your dedicated space for preparation strategy, facilities & hostel life."
         actions={
           <>
-            <Link href="/admission" className="btn-violet">Register Online</Link>
+            <Link href="/admission" className="btn-violet">Registration</Link>
             <Link href="/courses" className="px-6 py-3 rounded-full bg-white/10 border border-white/20 text-white text-sm font-semibold">View Day-Scholar Option</Link>
           </>
         }
