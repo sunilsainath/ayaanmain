@@ -363,6 +363,17 @@ export default function Home() {
               <p className="mt-3 text-sm leading-relaxed text-slate-600">Three progressive levels that strengthen academic knowledge, physical fitness and the skills required to succeed in competitive examinations and physical selection tests.</p>
               <div className="mt-6 flex gap-2 p-1 rounded-full bg-slate-100 border-2 border-slate-300 shadow-sm w-fit">{[1, 2, 3].map((n) => (<button key={n} onClick={() => setLevel(n as 1 | 2 | 3)} className={`px-4 py-1.5 rounded-full text-sm font-medium transition ${level === n ? "bg-[#3e2723] text-white shadow-sm" : "text-slate-600 hover:bg-white"}`}>Level {n}</button>))}</div>
               <div className="mt-4 card p-2"><div className={`rounded-2xl h-[180px] border transition ${level === 1 ? "bg-sky-50 border-sky-200" : level === 2 ? "bg-amber-50 border-amber-200" : "bg-emerald-50 border-emerald-200"}`}><img src={LEVEL_IMAGES[level]} alt={`Level ${level}`} className="h-[180px] w-full rounded-lg object-contain" /></div></div>
+              {level === 3 && (
+                <div className="mt-3 grid gap-3">
+                  {[1, 2].map((n) => (
+                    <div key={n} className="card p-2">
+                      <div className="rounded-2xl h-[150px] border border-emerald-200 bg-emerald-50">
+                        <img src={LEVEL_IMAGES[3]} alt={`Level 3 — training ${n}`} className="h-[150px] w-full rounded-lg object-contain" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
             <div className="lg:col-span-8 bg-slate-50 p-6 lg:p-8">
               {(() => {
