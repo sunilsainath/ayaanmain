@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { courseDetails as fallbackDetails, type CourseVariant } from "@/data/courseDetails";
 import { dummyForCourse } from "@/lib/dummyImages";
-import { nk, matchCourseRows } from "@/lib/fees";
 
 type Tab = "overview" | "prereq" | "notification" | "syllabus";
 type CourseDetail = (typeof fallbackDetails)[number];
@@ -17,10 +16,6 @@ function CoursesPageInner() {
   const [tab, setTab] = useState<Tab>("overview");
   const [q, setQ] = useState("");
   const [courseDetails, setCourseDetails] = useState<CourseDetail[]>(fallbackDetails);
-  const [feeConfigs, setFeeConfigs] = useState<{ course: string; mode: string; duration: string; branch: string; amount: number }[]>([]);
-  const [feeDurSel, setFeeDurSel] = useState<string>("");
-  const [feeBrSel, setFeeBrSel] = useState<string>("");
-  const [branchOptions, setBranchOptions] = useState<string[]>(["Warangal", "Hyderabad", "Hanamkonda", "Bollikunta (Residential)"]);
 
   useEffect(() => {
     setActiveSlug(searchParams.get("course"));
@@ -54,72 +49,9 @@ function CoursesPageInner() {
         setCourseDetails(merged as CourseDetail[]);
       })
       .catch(() => {});
-    fetch("/api/fees", { cache: "no-store" })
-      .then((r) => r.json())
-      .then((d) => Array.isArray(d) && setFeeConfigs(d))
-      .catch(() => {});
-    fetch("/api/branches")
-      .then((r) => r.json())
-      .then((d) => {
-        if (Array.isArray(d)) {
-          const names = d.map((b: any) => String(b.name || b)).filter(Boolean);
-          if (names.length > 0) setBranchOptions(names);
-        }
-      })
-      .catch(() => {});
   }, []);
 
-  // Live fees from Admin → Fee Config (no hard-coding). Maps course slug to FeeConfig course key.
-  // Lookup order per course + mode: selected duration → Base ("") → none ("Fee on request").
-  const feeKeyFor = (slug: string): string | null => {
-    const map: Record<string, string> = { "si-pc": "SI PC", si: "SI PC", constable: "SI PC", groups: "Groups", "ssc-gd": "SSC GD", army: "Army" };
-    return map[slug] || null;
-  };
-  const liveFeesFor = (slug: string) => {
-    const key = feeKeyFor(slug);
-    // Case-insensitive, then nearest-course match, so "Group 1" still shows the Groups fee
-    const rows = matchCourseRows(feeConfigs as any, key || slug);
-    return rows.length > 0 ? rows : null;
-  };
-  // Effective per-mode fees for the selected key (exact → peel branch → peel duration → all-base)
-  const norm = (v: any) => (v === undefined || v === null ? "" : String(v));
-  const effectiveFeesFor = (slug: string, dur: string, br: string) => {
-    const rows = liveFeesFor(slug);
-    if (!rows) return null;
-    const modes: string[] = [];
-    for (const r of rows) if (modes.indexOf(r.mode) === -1) modes.push(r.mode);
-    const chain: [string, string][] = [[dur, br], [dur, ""], ["", ""]];
-    const eff = modes
-      .map((mode) => {
-        let hit: any = null;
-        let overridden = false;
-        const seen = new Set<string>();
-        for (const [d, b] of chain) {
-          const k = `${d}|${b}`;
-          if (seen.has(k)) continue;
-          seen.add(k);
-          const row = rows.find((r) => nk(r.mode) === nk(mode) && norm(r.duration) === d && norm(r.branch) === b);
-          if (row) {
-            hit = row;
-            overridden = d !== "" || b !== "";
-            break;
-          }
-        }
-        return hit ? { mode, amount: hit.amount, overridden } : null;
-      })
-      .filter((x): x is { mode: string; amount: number; overridden: boolean } => x !== null);
-    return eff.length > 0 ? eff : null;
-  };
-  const dimsFor = (slug: string, dim: "duration" | "branch"): string[] => {
-    const rows = liveFeesFor(slug);
-    if (!rows) return [];
-    const out: string[] = [];
-    for (const r of rows) {
-      const d = norm(r[dim]);
-      if (d && out.indexOf(d) === -1) out.push(d);
-    }
-    return out;
-  };
+  // Fees are masked on public pages — every course shows "Fee on request".
 
   const filtered = courseDetails.filter(
     (c) => !q || `${c.title} ${c.desc} ${c.tag}`.toLowerCase().includes(q.toLowerCase())
@@ -132,8 +64,6 @@ function CoursesPageInner() {
   const open = (slug: string) => {
     setActiveSlug(slug);
     setTab("overview");
-    setFeeDurSel("");
-    setFeeBrSel("");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -170,7 +100,7 @@ function CoursesPageInner() {
                 <h2 className="font-display font-bold text-2xl mt-1">{activeCourse.title}</h2>
                 <p className="text-white/70 text-sm mt-2 max-w-2xl">{activeCourse.desc}</p>
                 <div className="mt-3 flex flex-wrap gap-2 text-xs">
-                  <span className="px-2 py-1 rounded-full bg-white/10 border border-white/20">{activeCourse.fee}</span>
+                  <span className="px-2 py-1 rounded-full bg-white/10 border border-white/20">Fee on request</span>
                   <span className="px-2 py-1 rounded-full bg-white/10 border border-white/20">{activeCourse.eligibility}</span>
                   <span className="px-2 py-1 rounded-full bg-white/10 border border-white/20">{activeCourse.ageLimit}</span>
                 </div>
@@ -205,52 +135,9 @@ function CoursesPageInner() {
                     <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
                       <div className="p-3 rounded-xl bg-white border"><div className="text-slate-500">Duration</div><div className="font-semibold text-navy-900">{activeCourse.duration}</div></div>
                       <div className="p-3 rounded-xl bg-white border col-span-1">
-                        <div className="text-slate-500">Fee — live from Fee Config</div>
-                        {(() => {
-                          const durs = dimsFor(activeCourse.slug, "duration");
-                          const eff = effectiveFeesFor(activeCourse.slug, feeDurSel, feeBrSel);
-                          if (!eff) return <div className="font-semibold text-navy-900 mt-1">Fee on request — contact admissions</div>;
-                          const hasOverride = feeDurSel || feeBrSel;
-                          return (
-                            <>
-                              <div className="mt-2 grid gap-1.5">
-                                {durs.length > 0 && (
-                                  <select
-                                    value={feeDurSel}
-                                    onChange={(e) => setFeeDurSel(e.target.value)}
-                                    className="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
-                                  >
-                                    <option value="">Base (all durations)</option>
-                                    {durs.map((d) => (
-                                      <option key={d} value={d}>{d}</option>
-                                    ))}
-                                  </select>
-                                )}
-                                <div className="grid grid-cols-1 gap-1.5">
-                                  <select
-                                    value={feeBrSel}
-                                    onChange={(e) => setFeeBrSel(e.target.value)}
-                                    className="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
-                                  >
-                                    <option value="">Base (all branches)</option>
-                                    {branchOptions.map((b) => (
-                                      <option key={b} value={b}>{b}</option>
-                                    ))}
-                                  </select>
-                                </div>
-                              </div>
-                              <div className="mt-1 grid gap-1">
-                                {eff.map((f) => (
-                                  <div key={f.mode} className="flex justify-between gap-2">
-                                    <span className="text-slate-500">{f.mode}{f.overridden && hasOverride ? " *" : ""}</span>
-                                    <span className="font-semibold text-navy-900">₹{Number(f.amount).toLocaleString("en-IN")}</span>
-                                  </div>
-                                ))}
-                              </div>
-                              {hasOverride && <div className="mt-1 text-[11px] text-slate-400">* specific price for selected options</div>}
-                            </>
-                          );
-                        })()}
+                        <div className="text-slate-500">Fee</div>
+                        <div className="font-semibold text-navy-900 mt-1">Fee on request</div>
+                        <div className="text-[11px] text-slate-400 mt-1">Contact admissions for the current fee structure.</div>
                       </div>
                       <div className="p-3 rounded-xl bg-white border"><div className="text-slate-500">Mode</div><div className="font-semibold text-navy-900">{activeCourse.mode.join(" • ")}</div></div>
                       </div>
@@ -375,12 +262,7 @@ function CoursesPageInner() {
               <div className="mt-2 text-sm text-slate-600 flex-1">{c.desc}</div>
               <div className="mt-3 flex flex-wrap gap-1.5 text-xs">
                 <span className="px-2 py-1 rounded-full bg-slate-50 border">{c.duration}</span>
-                {(() => {
-                  const live = liveFeesFor(c.slug);
-                  if (!live) return <span className="px-2 py-1 rounded-full bg-white border">Fee on request</span>;
-                  const min = Math.min(...live.map((f) => Number(f.amount)));
-                  return <span className="px-2 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold">From ₹{min.toLocaleString("en-IN")}</span>;
-                })()}
+                <span className="px-2 py-1 rounded-full bg-white border">Fee on request</span>
               </div>
               <div className="mt-4 flex gap-2">
                 <button onClick={() => open(c.slug)} className={`flex-1 py-2.5 rounded-full text-sm font-medium ${activeSlug === c.slug ? "bg-[#3e2723] text-white" : "bg-[#3e2723] text-white hover:bg-[#4a2f2a]"}`}>View Details</button>
