@@ -3,7 +3,7 @@ import PageHero from "@/components/PageHero";
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { courseDetails as fallbackDetails } from "@/data/courseDetails";
+import { courseDetails as fallbackDetails, type CourseVariant } from "@/data/courseDetails";
 import { dummyForCourse } from "@/lib/dummyImages";
 import { nk, matchCourseRows } from "@/lib/fees";
 
@@ -12,6 +12,7 @@ type CourseDetail = (typeof fallbackDetails)[number];
 
 function CoursesPageInner() {
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
+  const [variantIdx, setVariantIdx] = useState(0);
   const searchParams = useSearchParams();
   const [tab, setTab] = useState<Tab>("overview");
   const [q, setQ] = useState("");
@@ -26,6 +27,11 @@ function CoursesPageInner() {
   }, [searchParams]);
 
   useEffect(() => {
+    setVariantIdx(0);
+    setTab("overview");
+  }, [activeSlug]);
+
+  useEffect(() => {
     fetch("/api/courses")
       .then((r) => r.json())
       .then((d) => {
@@ -35,7 +41,15 @@ function CoursesPageInner() {
         // the local design instead of showing generic dummy pictures.
         const merged = d.map((c: any) => {
           const fb = fallbackDetails.find((f) => f.slug === c.slug);
-          return { ...fb, ...c, image: c.image || fb?.image || dummyForCourse(c.slug) };
+          return {
+            ...fb,
+            ...c,
+            image: c.image || fb?.image || dummyForCourse(c.slug),
+            // Curated, source-verified learning content wins over the stale DB rows.
+            prerequisites: fb?.prerequisites?.length ? fb.prerequisites : c.prerequisites,
+            syllabus: fb?.syllabus?.length ? fb.syllabus : c.syllabus,
+            variants: fb?.variants,
+          };
         });
         setCourseDetails(merged as CourseDetail[]);
       })
@@ -112,6 +126,8 @@ function CoursesPageInner() {
   );
 
   const activeCourse = activeSlug ? courseDetails.find((c) => c.slug === activeSlug) : null;
+  const activeVariants = (((activeCourse as any)?.variants || []) as CourseVariant[]);
+  const tabbedVariants = activeVariants.length > 0 && activeVariants.length <= 2;
 
   const open = (slug: string) => {
     setActiveSlug(slug);
@@ -254,11 +270,37 @@ function CoursesPageInner() {
               {tab === "prereq" && (
                 <div>
                   <div className="text-xs tracking-widest font-bold text-slate-700">PREREQUISITES — Check before you apply</div>
-                  <ul className="mt-3 grid gap-2">{activeCourse.prerequisites.map((p) => <li key={p} className="flex gap-3 p-3 rounded-xl bg-white border text-sm text-slate-700"><span className="w-6 h-6 rounded-full bg-amber-50 border border-amber-200 text-amber-700 grid place-items-center text-xs shrink-0">!</span>{p}</li>)}</ul>
-                  <div className="mt-3 grid sm:grid-cols-2 gap-3 text-xs">
-                    <div className="p-3 rounded-xl bg-white border"><span className="text-slate-500">Eligibility:</span> <b className="text-navy-900">{activeCourse.eligibility}</b></div>
-                    <div className="p-3 rounded-xl bg-white border"><span className="text-slate-500">Age:</span> <b className="text-navy-900">{activeCourse.ageLimit}</b></div>
-                  </div>
+                  {activeVariants.length > 0 ? (
+                    <>
+                      {tabbedVariants && (
+                        <div className="mt-3 flex gap-2">
+                          {activeVariants.map((v, i) => (
+                            <button key={v.key} onClick={() => setVariantIdx(i)} className={`px-4 py-2 rounded-full border-2 text-sm font-medium transition ${variantIdx === i ? "bg-[#3e2723] text-white border-[#2b1b18] shadow-sm" : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"}`}>{v.label}</button>
+                          ))}
+                        </div>
+                      )}
+                      <div className="mt-3 grid gap-3">
+                        {(tabbedVariants ? [activeVariants[variantIdx]] : activeVariants).map((v) => (
+                          <div key={v.key} className={tabbedVariants ? "" : "card p-4"}>
+                            {!tabbedVariants && <div className="font-display font-bold text-navy-900">{v.label}</div>}
+                            {v.note ? (
+                              <div className="mt-2 text-sm text-slate-600">{v.note}</div>
+                            ) : (
+                              <ul className="mt-2 grid gap-2">{v.prerequisites.map((p) => <li key={p} className="flex gap-3 p-3 rounded-xl bg-white border text-sm text-slate-700"><span className="w-6 h-6 rounded-full bg-amber-50 border border-amber-200 text-amber-700 grid place-items-center text-xs shrink-0">!</span>{p}</li>)}</ul>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <ul className="mt-3 grid gap-2">{activeCourse.prerequisites.map((p) => <li key={p} className="flex gap-3 p-3 rounded-xl bg-white border text-sm text-slate-700"><span className="w-6 h-6 rounded-full bg-amber-50 border border-amber-200 text-amber-700 grid place-items-center text-xs shrink-0">!</span>{p}</li>)}</ul>
+                      <div className="mt-3 grid sm:grid-cols-2 gap-3 text-xs">
+                        <div className="p-3 rounded-xl bg-white border"><span className="text-slate-500">Eligibility:</span> <b className="text-navy-900">{activeCourse.eligibility}</b></div>
+                        <div className="p-3 rounded-xl bg-white border"><span className="text-slate-500">Age:</span> <b className="text-navy-900">{activeCourse.ageLimit}</b></div>
+                      </div>
+                    </>
+                  )}
                 </div>
               )}
 
@@ -277,14 +319,45 @@ function CoursesPageInner() {
               )}
 
               {tab === "syllabus" && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {activeCourse.syllabus.map((sec) => (
-                    <div key={sec.subject} className="card p-4">
-                      <div className="text-sm font-bold text-navy-900">{sec.subject}</div>
-                      <ul className="mt-2 grid gap-1.5">{sec.topics.map((t) => <li key={t} className="text-sm text-slate-600 flex gap-2"><span className="text-sky-600">•</span>{t}</li>)}</ul>
+                activeVariants.length > 0 ? (
+                  <>
+                    {tabbedVariants && (
+                      <div className="mb-4 flex gap-2">
+                        {activeVariants.map((v, i) => (
+                          <button key={v.key} onClick={() => setVariantIdx(i)} className={`px-4 py-2 rounded-full border-2 text-sm font-medium transition ${variantIdx === i ? "bg-[#3e2723] text-white border-[#2b1b18] shadow-sm" : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"}`}>{v.label}</button>
+                        ))}
+                      </div>
+                    )}
+                    <div className="grid gap-4">
+                      {(tabbedVariants ? [activeVariants[variantIdx]] : activeVariants).map((v) => (
+                        <div key={v.key} className="card p-4">
+                          {!tabbedVariants && <div className="font-display font-bold text-navy-900">{v.label}</div>}
+                          {v.note ? (
+                            <div className="mt-1 text-sm text-slate-500">{v.note}</div>
+                          ) : (
+                            <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3">
+                              {v.syllabus.map((sec) => (
+                                <div key={sec.subject} className="rounded-xl border border-slate-200 bg-white p-3">
+                                  <div className="text-sm font-bold text-navy-900">{sec.subject}</div>
+                                  {sec.topics.length > 0 && <ul className="mt-2 grid gap-1.5">{sec.topics.map((t) => <li key={t} className="text-sm text-slate-600 flex gap-2"><span className="text-sky-600">•</span>{t}</li>)}</ul>}
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
+                  </>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {activeCourse.syllabus.map((sec) => (
+                      <div key={sec.subject} className="card p-4">
+                        <div className="text-sm font-bold text-navy-900">{sec.subject}</div>
+                        <ul className="mt-2 grid gap-1.5">{sec.topics.map((t) => <li key={t} className="text-sm text-slate-600 flex gap-2"><span className="text-sky-600">•</span>{t}</li>)}</ul>
+                      </div>
+                    ))}
+                  </div>
+                )
               )}
             </div>
           </div>
