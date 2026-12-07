@@ -140,7 +140,7 @@ export default function Home() {
               </div>
               <h1 className="mt-6 font-display font-bold tracking-tight text-navy-900 leading-[0.95] text-[36px] sm:text-[48px] lg:text-[54px]">
                 Get your
-                <span className="block text-slate-400 font-light">dream uniform.</span>
+                <span className="block text-slate-400 font-light">dream job.</span>
                 <span className="block relative inline-block">We&apos;ll get you there.<span className="absolute left-0 -bottom-2 w-full h-2 bg-amber-200/60 -z-10 hidden lg:block" /></span>
               </h1>
               <p className="mt-5 text-[16px] sm:text-[17px] leading-relaxed text-slate-600 max-w-[560px]">Written + Physical coaching under one roof. Senior faculty for written. Physical by <span className="font-semibold text-navy-800">Dr. Md Anwar</span> — Ex-Police, SI State Topper ’09, NSG 2013, Indian Navy Officer, International Athlete.</p>
